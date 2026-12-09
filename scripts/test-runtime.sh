@@ -9,7 +9,14 @@ TARBALL=$(realpath "${1:?usage: test-runtime.sh <toolchain tarball> [image]}")
 IMAGE=${2:-python:3.9-slim-bookworm}
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 
-docker run --rm \
+# Run on the tarball's host architecture (emulated if it isn't this machine's).
+case "$TARBALL" in
+    *-x86_64-linux.tar.xz) PLATFORM=linux/amd64 ;;
+    *-aarch64-linux.tar.xz) PLATFORM=linux/arm64 ;;
+    *) echo "error: can't tell the host architecture of $TARBALL" >&2; exit 1 ;;
+esac
+
+docker run --rm --platform "$PLATFORM" \
     -v "$TARBALL:/toolchain.tar.xz:ro" \
     -v "$REPO/scripts:/checks/scripts:ro" \
     -v "$REPO/reference:/checks/reference:ro" \

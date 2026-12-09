@@ -36,7 +36,8 @@ anywhere.
 
 ## Host requirements
 
-Built on Debian bookworm, so it needs glibc 2.36 or later. The compiler and
+Built on Debian bookworm. It needs glibc 2.35 or later (the newest symbol
+version its executables use), the same as Renesas's binary. The compiler and
 binutils need only the C/C++ runtime. `rx-elf-gdb` also needs these Debian
 packages:
 
