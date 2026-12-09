@@ -259,11 +259,16 @@ build_gdb() {
 
 # Renesas's target libraries keep only the symbols that linking needs (no
 # file or section symbols), as `strip --strip-unneeded` leaves them.
+#
+# newlib installs libg.a as a hard link to libc.a. strip rewrites a file with
+# several links in place, so two strips running on the two names at once
+# corrupt it. Strip each inode once: the other name sees the result.
 strip_target_libs() {
     log "Stripping target libraries"
     find "$PREFIX/$TARGET/lib" "$PREFIX/lib/gcc/$TARGET" \
         -path "$PREFIX/lib/gcc/$TARGET/*/plugin" -prune -o \
-        -type f \( -name '*.a' -o -name '*.o' \) -print0 |
+        -type f \( -name '*.a' -o -name '*.o' \) -printf '%i\t%p\0' |
+        sort -z -u -t $'\t' -k1,1 | cut -z -f2- |
         xargs -0 -P "$JOBS" -n 16 "$PREFIX/bin/$TARGET-strip" --strip-unneeded
 }
 
