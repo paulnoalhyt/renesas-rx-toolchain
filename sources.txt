@@ -1,0 +1,12 @@
+# name             sha256                                                            url
+# Renesas GNURX 14.2.0.202607 sources: https://llvm-gcc-renesas.com/rx/rx-latest-source-code/
+# Renesas reuses file names across releases, so the sha256 is the only way to detect a change.
+binutils.tar.gz    214958356f647b677cdfc0669b8855ec4e9d72b11e036da19fa6d12621d1956d  https://llvm-gcc-renesas.com/downloads/d.php?s=cdn&f=rx/binutils/14.2.0.202607-gnurx/binutils-2.44.tar.gz
+gcc.tar.gz         34e043f95de1c997d858e732f1cd7b6d4a93f8d5ae6ab31f2f8ef121fe7a74e0  https://llvm-gcc-renesas.com/downloads/d.php?s=cdn&f=rx/gcc/14.2.0.202607-gnurx/gcc-14.2.tar.gz
+newlib.tar.gz      38a72e66c9ccfaf10db37a4c0c2585f349a98029c6efe3437a8b61a7b446fd97  https://llvm-gcc-renesas.com/downloads/d.php?s=cdn&f=rx/newlib/14.2.0.202607-gnurx/newlib-4.4.0.tar.gz
+gdb.tar.gz         de47094eb0e12e7c72958fbe40cfd2c4ad18b015a076cd6b4ba1036dabc615da  https://llvm-gcc-renesas.com/downloads/d.php?s=cdn&f=rx/gdb/14.2.0.202607-gnurx/gdb-16.2.tar.gz
+# GCC prerequisites, the versions pinned by gcc/contrib/download_prerequisites.
+gmp-6.2.1.tar.bz2  eae9326beb4158c386e39a356818031bd28f3124cf915f8c5b1dc4c7a36b4d7c  https://gcc.gnu.org/pub/gcc/infrastructure/gmp-6.2.1.tar.bz2
+mpfr-4.1.0.tar.bz2 feced2d430dd5a97805fa289fed3fc8ff2b094c02d05287fd6133e7f1f0ec926  https://gcc.gnu.org/pub/gcc/infrastructure/mpfr-4.1.0.tar.bz2
+mpc-1.2.1.tar.gz   17503d2c395dfcf106b622dc142683c1199431d095367c6aacba6eec30340459  https://gcc.gnu.org/pub/gcc/infrastructure/mpc-1.2.1.tar.gz
+isl-0.24.tar.bz2   fcf78dd9656c10eb8cf9fbd5f59a0b6b01386205fe1934b3b287a0a1898145c0  https://gcc.gnu.org/pub/gcc/infrastructure/isl-0.24.tar.bz2
